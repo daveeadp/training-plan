@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Entrenamiento — David Alfonso</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #2D5A0E;
+    --green-mid: #4E8C1A;
+    --green-light: #A8D672;
+    --green-pale: #EDF7DB;
+    --amber: #C47B15;
+    --amber-pale: #FDF0D5;
+    --red: #C0392B;
+    --red-pale: #FDECEA;
+    --blue: #1A5FA8;
+    --blue-pale: #E8F1FC;
+    --ink: #1A1A18;
+    --ink-mid: #444440;
+    --ink-light: #888884;
+    --border: #E2E0D8;
+    --surface: #F9F8F4;
+    --white: #FFFFFF;
+    --race: #1A3A08;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F4F3EE;
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--green-dark);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 40px solid rgba(255,255,255,0.05);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 30px solid rgba(255,255,255,0.04);
+  }
+  .header-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    color: #fff; line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .header h1 span { color: var(--green-light); }
+  .header-sub {
+    font-size: 0.85rem; color: rgba(255,255,255,0.6);
+    margin-top: 0.4rem; font-family: 'DM Mono', monospace;
+  }
+  .race-badge {
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.78rem;
+    padding: 0.4rem 1rem; border-radius: 20px;
+    letter-spacing: 0.04em; white-space: nowrap;
+  }
+
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .metric {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+  }
+  .metric-l { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.06em; font-family: 'DM Mono', monospace; }
+  .metric-v { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; color: #fff; line-height: 1.1; margin-top: 0.2rem; }
+  .metric-s { font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-top: 0.15rem; }
+
+  /* NAV TABS */
+  .nav-wrap { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  .nav { display: flex; max-width: 960px; margin: 0 auto; overflow-x: auto; }
+  .nav-btn {
+    padding: 1rem 1.25rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+    color: var(--ink-light); background: none; border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer; white-space: nowrap; transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--ink); }
+  .nav-btn.active { color: var(--green-dark); border-bottom-color: var(--green-mid); font-weight: 600; }
+
+  /* MAIN */
+  .main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 1.25rem; letter-spacing: -0.01em;
+  }
+  .section-title span { color: var(--green-mid); }
+
+  /* PROGRESS BAR */
+  .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+  .progress-label { font-size: 0.8rem; color: var(--ink-light); font-family: 'DM Mono', monospace; }
+  .progress-track { background: var(--border); border-radius: 4px; height: 6px; margin-bottom: 1.5rem; }
+  .progress-fill { background: linear-gradient(90deg, var(--green-mid), var(--green-light)); height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+
+  /* HISTORIAL TABLE */
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--white); margin-bottom: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  thead tr { background: var(--green-dark); }
+  thead th { padding: 0.75rem 1rem; text-align: left; font-weight: 600; color: #fff; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'DM Mono', monospace; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface); }
+  tbody tr.new-entry { background: #F0F9E4; }
+  tbody tr.new-entry:hover { background: #E8F5D8; }
+  tbody td { padding: 0.75rem 1rem; color: var(--ink-mid); }
+  tbody td:first-child { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--ink-light); }
+  .td-pace { font-family: 'DM Mono', monospace; font-weight: 500; color: var(--green-dark); }
+  .td-note { font-size: 0.75rem; color: var(--ink-light); }
+  .td-type { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+  .type-fartlek { background: var(--amber-pale); color: var(--amber); }
+  .type-zona2 { background: var(--green-pale); color: var(--green-dark); }
+  .type-tempo { background: var(--amber-pale); color: var(--amber); }
+  .type-rodaje { background: #E8F1FC; color: var(--blue); }
+  .type-rec { background: var(--surface); color: var(--ink-light); }
+
+  /* SEMANAS */
+  .week-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; margin-bottom: 1.25rem; overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .week-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .week-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 1.25rem; background: var(--surface);
+    border-bottom: 1px solid var(--border); cursor: pointer;
+  }
+  .week-header-left { display: flex; align-items: center; gap: 0.75rem; }
+  .week-num {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800;
+    color: var(--green-mid);
+  }
+  .week-title { font-weight: 600; font-size: 0.9rem; color: var(--ink); }
+  .week-dates { font-size: 0.75rem; color: var(--ink-light); font-family: 'DM Mono', monospace; margin-top: 1px; }
+  .week-progress { display: flex; align-items: center; gap: 0.5rem; }
+  .week-dots { display: flex; gap: 4px; }
+  .week-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border); transition: background 0.2s;
+  }
+  .week-dot.done { background: var(--green-mid); }
+  .week-dot.race { background: var(--race); }
+  .week-pct { font-size: 0.75rem; color: var(--ink-light); font-family: 'DM Mono', monospace; }
+  .week-toggle { font-size: 1rem; color: var(--ink-light); transition: transform 0.2s; }
+  .week-card.open .week-toggle { transform: rotate(180deg); }
+  .week-card.done-week .week-header { background: #F0F9E4; }
+
+  .week-body { display: none; }
+  .week-card.open .week-body { display: block; }
+
+  .day-row {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .day-row:last-child { border-bottom: none; }
+  .day-row.completed { background: #F7FCF1; }
+  .day-badge {
+    min-width: 38px; height: 38px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace; font-size: 0.72rem; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .badge-rest { background: var(--surface); color: var(--ink-light); }
+  .badge-zone2 { background: var(--green-pale); color: var(--green-dark); }
+  .badge-intense { background: var(--amber-pale); color: var(--amber); }
+  .badge-race { background: var(--race); color: #fff; }
+  .day-content { flex: 1; }
+  .day-title { font-weight: 600; font-size: 0.88rem; color: var(--ink); }
+  .day-title.race-title { color: var(--race); }
+  .day-desc { font-size: 0.78rem; color: var(--ink-light); margin-top: 2px; line-height: 1.5; }
+  .day-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; margin-top: 2px; }
+  .check-btn {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--border); background: none;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; transition: all 0.2s; color: transparent;
+  }
+  .check-btn:hover { border-color: var(--green-mid); color: var(--green-mid); }
+  .check-btn.checked { background: var(--green-mid); border-color: var(--green-mid); color: #fff; }
+  .check-btn.auto-done { background: var(--green-pale); border-color: var(--green-mid); color: var(--green-dark); cursor: default; }
+
+  /* ADD TRAINING MODAL */
+  .fab {
+    position: fixed; bottom: 2rem; right: 2rem;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--green-dark); color: #fff;
+    border: none; cursor: pointer; font-size: 1.5rem;
+    box-shadow: 0 4px 20px rgba(45,90,14,0.4);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s; z-index: 200;
+  }
+  .fab:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(45,90,14,0.5); }
+
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 300;
+    align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 16px;
+    width: 100%; max-width: 500px; padding: 1.75rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .modal h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .form-full { grid-column: 1 / -1; }
+  .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .form-group label { font-size: 0.75rem; font-weight: 600; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.05em; font-family: 'DM Mono', monospace; }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 0.6rem 0.85rem; border: 1.5px solid var(--border);
+    border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    color: var(--ink); background: var(--surface); transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green-mid); background: #fff; }
+  .form-group textarea { resize: vertical; min-height: 70px; }
+  .modal-actions { display: flex; gap: 0.75rem; margin-top: 1.25rem; justify-content: flex-end; }
+  .btn-cancel { padding: 0.6rem 1.25rem; border: 1.5px solid var(--border); border-radius: 8px; background: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--ink-mid); }
+  .btn-cancel:hover { background: var(--surface); }
+  .btn-save { padding: 0.6rem 1.5rem; border: none; border-radius: 8px; background: var(--green-dark); color: #fff; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600; transition: background 0.2s; }
+  .btn-save:hover { background: var(--green-mid); }
+
+  /* NUTRICION & ESTRATEGIA */
+  .info-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+  }
+  .info-card h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--ink); }
+  .info-card p { font-size: 0.85rem; color: var(--ink-mid); line-height: 1.65; }
+  .tag-green { display: inline-block; background: var(--green-pale); color: var(--green-dark); font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-bottom: 0.5rem; font-family: 'DM Mono', monospace; }
+  .tag-amber { display: inline-block; background: var(--amber-pale); color: var(--amber); font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-bottom: 0.5rem; font-family: 'DM Mono', monospace; }
+  .tag-red { display: inline-block; background: var(--red-pale); color: var(--red); font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-bottom: 0.5rem; font-family: 'DM Mono', monospace; }
+  .tag-blue { display: inline-block; background: var(--blue-pale); color: var(--blue); font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-bottom: 0.5rem; font-family: 'DM Mono', monospace; }
+
+  .pace-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  .pace-table th { background: var(--green-dark); color: #fff; padding: 0.6rem 0.9rem; text-align: left; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'DM Mono', monospace; }
+  .pace-table td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); }
+  .pace-table tr:last-child td { border-bottom: none; }
+  .pace-table tr:nth-child(even) td { background: var(--surface); }
+  .pace-val { font-family: 'DM Mono', monospace; font-weight: 500; }
+  .pace-blue { color: var(--blue); }
+  .pace-green { color: var(--green-dark); }
+  .pace-amber { color: var(--amber); }
+  .pace-race { color: var(--race); font-weight: 700; }
+
+  .hydro-row { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
+  .hydro-row:last-child { border-bottom: none; }
+  .hydro-badge { min-width: 68px; padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 600; text-align: center; font-family: 'DM Mono', monospace; flex-shrink: 0; margin-top: 2px; }
+  .hb-blue { background: var(--blue-pale); color: var(--blue); }
+  .hb-green { background: var(--green-pale); color: var(--green-dark); }
+  .hb-amber { background: var(--amber-pale); color: var(--amber); }
+  .hydro-content h5 { font-size: 0.85rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .hydro-content p { font-size: 0.78rem; color: var(--ink-light); line-height: 1.5; }
+
+  .alert-card { border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.6rem; }
+  .alert-red { background: var(--red-pale); border-left: 3px solid var(--red); }
+  .alert-amber { background: var(--amber-pale); border-left: 3px solid var(--amber); }
+  .alert-green { background: var(--green-pale); border-left: 3px solid var(--green-mid); }
+  .alert-card h5 { font-size: 0.83rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .alert-card p { font-size: 0.78rem; color: var(--ink-mid); line-height: 1.5; }
+
+  .toast {
+    position: fixed; bottom: 5.5rem; right: 2rem;
+    background: var(--green-dark); color: #fff;
+    padding: 0.65rem 1.25rem; border-radius: 8px;
+    font-size: 0.83rem; font-weight: 500;
+    opacity: 0; transform: translateY(10px);
+    transition: all 0.3s; pointer-events: none; z-index: 400;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .countdown { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .countdown-item { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1.25rem; text-align: center; flex: 1; min-width: 80px; }
+  .countdown-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--green-dark); line-height: 1; }
+  .countdown-lbl { font-size: 0.7rem; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.06em; font-family: 'DM Mono', monospace; margin-top: 4px; }
+
+  /* INSIGHTS */
+  .insight-card { border-radius: 10px; padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; }
+  .insight-green { background: var(--green-pale); border-left: 3px solid var(--green-mid); }
+  .insight-amber { background: var(--amber-pale); border-left: 3px solid var(--amber); }
+  .insight-blue { background: var(--blue-pale); border-left: 3px solid var(--blue); }
+  .insight-card h5 { font-size: 0.85rem; font-weight: 700; margin-bottom: 3px; color: var(--ink); }
+  .insight-card p { font-size: 0.8rem; color: var(--ink-mid); line-height: 1.55; }
+
+  @media (max-width: 600px) {
+    .metrics-row { grid-template-columns: 1fr 1fr; }
+    .header h1 { font-size: 1.5rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-full { grid-column: 1; }
+    .main { padding: 1.25rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <h1>David <span>Alfonso</span></h1>
+        <div class="header-sub">Plan de entrenamiento · Actualizado 14 may 2026</div>
+      </div>
+      <div class="race-badge">🏁 Media Maratón · 21 Jun 2026 · Margarita</div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric">
+        <div class="metric-l">Tiempo objetivo</div>
+        <div class="metric-v">2h 35'</div>
+        <div class="metric-s">Escenario realista</div>
+      </div>
+      <div class="metric">
+        <div class="metric-l">Pace objetivo</div>
+        <div class="metric-v">7:21</div>
+        <div class="metric-s">min/km</div>
+      </div>
+      <div class="metric">
+        <div class="metric-l">FC objetivo</div>
+        <div class="metric-v">~152</div>
+        <div class="metric-s">BPM sostenible</div>
+      </div>
+      <div class="metric">
+        <div class="metric-l">Cadencia</div>
+        <div class="metric-v">171</div>
+        <div class="metric-s">spm · mejor marca</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showSection('resumen')">Resumen</button>
+    <button class="nav-btn" onclick="showSection('historial')">Historial</button>
+    <button class="nav-btn" onclick="showSection('plan')">Plan Semanal</button>
+    <button class="nav-btn" onclick="showSection('nutricion')">Nutrición</button>
+    <button class="nav-btn" onclick="showSection('carrera')">Día de Carrera</button>
+    <button class="nav-btn" onclick="showSection('guia')">Guía Entrenamientos</button>
+  </nav>
+</div>
+
+<main class="main">
+
+  <!-- RESUMEN -->
+  <section class="section active" id="resumen">
+    <div class="section-title">Resumen <span>del plan</span></div>
+
+    <div class="countdown" id="countdown-wrap"></div>
+
+    <div class="progress-header">
+      <span class="progress-label">Progreso general del plan</span>
+      <span class="progress-label" id="progress-pct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-bar" style="width:0%"></div></div>
+
+    <div class="section-title" style="font-size:1rem; margin-bottom:0.75rem;">Análisis de progresión</div>
+    <div class="insight-card insight-green">
+      <h5>Rodaje largo completado: hito clave</h5>
+      <p>14.01 km el 10 de mayo con 201 m de desnivel, 06:49/km y 72% en Zona 2. La cadencia de 171 spm supera el objetivo de 165–170 spm.</p>
+    </div>
+    <div class="insight-card insight-green">
+      <h5>Eficiencia cardíaca: mejora sostenida</h5>
+      <p>De 165 BPM a 07:32/km en enero, a 145 BPM a 07:07/km el 13 de mayo. La tendencia aeróbica es clara y consistente.</p>
+    </div>
+    <div class="insight-card insight-green">
+      <h5>Tempo del 14 may: potencia real</h5>
+      <p>6 bloques de 05:56–06:06/km sostenidos. Un corredor de 2h 35' tiene umbral lactato en 06:30–06:40/km. El tuyo está claramente por debajo.</p>
+    </div>
+    <div class="insight-card insight-amber">
+      <h5>Calor en Margarita: factor crítico</h5>
+      <p>30–35°C con 70–85% de humedad en junio. Penalización estimada de 8–12% en tiempo. La FC manda más que el pace ese día.</p>
+    </div>
+    <div class="insight-card insight-amber">
+      <h5>Rodaje de 17 km: prioridad domingo</h5>
+      <p>El entrenamiento más importante del ciclo. Si lo completas a 07:20/km con FC controlada, la media a 2h 25'–2h 32' es real.</p>
+    </div>
+  </section>
+
+  <!-- HISTORIAL -->
+  <section class="section" id="historial">
+    <div class="section-title">Historial <span>de entrenamientos</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th><th>Distancia</th><th>Ritmo</th><th>FC Prom.</th><th>Cadencia</th><th>Tipo</th><th>Observaciones</th>
+          </tr>
+        </thead>
+        <tbody id="historial-body">
+          <tr>
+            <td>6 Ene</td><td>6.44 km</td><td class="td-pace">07:32/km</td><td>165 BPM</td><td>138 spm</td>
+            <td><span class="td-type type-zona2">Zona 2</span></td><td class="td-note">Esfuerzo alto, cadencia baja</td>
+          </tr>
+          <tr>
+            <td>21 Ene</td><td>4.76 km</td><td class="td-pace">06:38/km</td><td>171 BPM</td><td>—</td>
+            <td><span class="td-type type-intense">Intenso</span></td><td class="td-note">Alta intensidad Cerro El Morro</td>
+          </tr>
+          <tr>
+            <td>28 Abr</td><td>6.01 km</td><td class="td-pace">07:13/km</td><td>148 BPM</td><td>165 spm</td>
+            <td><span class="td-type type-zona2">Zona 2</span></td><td class="td-note">Mejora notable: menos pulso, más ritmo</td>
+          </tr>
+          <tr>
+            <td>30 Abr</td><td>4.00 km</td><td class="td-pace">07:40/km</td><td>147 BPM</td><td>158 spm</td>
+            <td><span class="td-type type-rec">Recuperación</span></td><td class="td-note">Recuperación activa con compañero</td>
+          </tr>
+          <tr class="new-entry">
+            <td>7 May</td><td>6.02 km</td><td class="td-pace">06:38/km</td><td>158 BPM</td><td>160 spm</td>
+            <td><span class="td-type type-fartlek">Fartlek</span></td><td class="td-note">FC máx 183 BPM · Zona 2: 56%</td>
+          </tr>
+          <tr class="new-entry">
+            <td>8 May</td><td>5.00 km</td><td class="td-pace">07:18/km</td><td>142 BPM</td><td>165 spm</td>
+            <td><span class="td-type type-rec">Recuperación</span></td><td class="td-note">Zona 1: 67%</td>
+          </tr>
+          <tr class="new-entry">
+            <td>10 May</td><td>14.01 km</td><td class="td-pace">06:49/km</td><td>154 BPM</td><td>171 spm</td>
+            <td><span class="td-type type-rodaje">Rodaje largo</span></td><td class="td-note">201 m desnivel · Zona 2: 72%</td>
+          </tr>
+          <tr class="new-entry">
+            <td>13 May</td><td>10.00 km</td><td class="td-pace">07:07/km</td><td>145 BPM</td><td>165 spm</td>
+            <td><span class="td-type type-zona2">Zona 2</span></td><td class="td-note">97 m desnivel · Zona 1+2: 77%</td>
+          </tr>
+          <tr class="new-entry">
+            <td>14 May</td><td>8.01 km</td><td class="td-pace">06:14/km</td><td>154 BPM</td><td>171 spm</td>
+            <td><span class="td-type type-tempo">Tempo</span></td><td class="td-note">6 bloques 05:56–06:06/km · FC máx 180 BPM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.75rem;color:var(--ink-light);font-family:'DM Mono',monospace;">Las filas verdes son entrenamientos registrados desde mayo 2026.</p>
+  </section>
+
+  <!-- PLAN SEMANAL -->
+  <section class="section" id="plan">
+    <div class="section-title">Plan <span>semanal</span></div>
+    <div id="weeks-container"></div>
+  </section>
+
+  <!-- NUTRICION -->
+  <section class="section" id="nutricion">
+    <div class="section-title">Nutrición <span>y preparación</span></div>
+
+    <div class="info-card">
+      <div class="tag-amber">Estrategia de geles</div>
+      <table class="pace-table" style="margin-top:0.5rem;">
+        <thead><tr><th>Momento</th><th>Gel</th><th>Detalle</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="pace-val pace-green">Km 7</span></td>
+            <td>Strawberry Banana (sin cafeína)</td>
+            <td>Primera mitad. Energía rápida sin sobreestimular. Con 150 ml de agua.</td>
+          </tr>
+          <tr>
+            <td><span class="pace-val pace-amber">Km 14</span></td>
+            <td>Lemon Sublime (con cafeína)</td>
+            <td>Tramo final. Cafeína actúa en 15–20 min. Con 150 ml de agua.</td>
+          </tr>
+          <tr>
+            <td><span class="pace-val">Siempre</span></td>
+            <td>Agua</td>
+            <td>En cada avituallamiento sin esperar sed. En Margarita: obligatorio.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-card">
+      <div class="tag-blue">Alimentación recomendada</div>
+      <div class="hydro-row">
+        <div class="hydro-badge hb-blue">2 días antes</div>
+        <div class="hydro-content">
+          <h5>Carga de carbohidratos moderada</h5>
+          <p>Arroz, pasta, arepas, pan integral, avena. Evita alimentos nuevos, grasas o fibra excesiva. Buena hidratación.</p>
+        </div>
+      </div>
+      <div class="hydro-row">
+        <div class="hydro-badge hb-blue">1 día antes</div>
+        <div class="hydro-content">
+          <h5>Carga ligera + descanso digestivo</h5>
+          <p>Almuerzo rico en carbohidratos (arroz con pollo, pasta). Cena liviana antes de las 8 pm. Sin frituras, legumbres ni alimentos nuevos. Duerme temprano.</p>
+        </div>
+      </div>
+      <div class="hydro-row">
+        <div class="hydro-badge hb-green">Día carrera</div>
+        <div class="hydro-content">
+          <h5>Desayuno pre-competencia (2–3 h antes)</h5>
+          <p>Avena con plátano y miel, o arepas blancas con queso o mantequilla de maní. Jugo natural o agua con electrolitos. Sin lácteos pesados ni café en exceso.</p>
+        </div>
+      </div>
+      <div class="hydro-row">
+        <div class="hydro-badge hb-amber">30–45 min</div>
+        <div class="hydro-content">
+          <h5>Snack de activación (opcional)</h5>
+          <p>Plátano maduro o fechas si el desayuno fue hace más de 2.5 h. Agua o isotónica en pequeños sorbos. No comer en exceso a último momento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIA DE CARRERA -->
+  <section class="section" id="carrera">
+    <div class="section-title">Estrategia <span>día de carrera</span></div>
+    <div style="background:var(--red-pale);border:1px solid #f5c6c2;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1.25rem;font-size:0.83rem;color:var(--red);">
+      ⚠️ <strong>Margarita, junio:</strong> 30–35°C, humedad 70–85%. Penalización estimada 8–12%. La FC manda más que el pace.
+    </div>
+
+    <div class="info-card">
+      <div class="tag-green">Pace por tramo</div>
+      <table class="pace-table">
+        <thead><tr><th>Tramo</th><th>Km</th><th>Pace</th><th>FC ref.</th><th>Instrucción clave</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Salida</td><td>0 – 3 km</td>
+            <td><span class="pace-val pace-blue">7:40–7:50</span></td>
+            <td>&lt;148</td>
+            <td>Más lento que tu instinto. Controla la euforia de salida.</td>
+          </tr>
+          <tr>
+            <td>Base</td><td>3 – 10 km</td>
+            <td><span class="pace-val pace-green">7:20–7:30</span></td>
+            <td>148–152</td>
+            <td>Ritmo objetivo. Si FC sube de 153, baja el pace sin dudar.</td>
+          </tr>
+          <tr>
+            <td>Medio</td><td>10 – 15 km</td>
+            <td><span class="pace-val pace-green">7:15–7:25</span></td>
+            <td>150–154</td>
+            <td>Tramo psicológicamente clave. Mantén el ritmo aunque sientas las piernas.</td>
+          </tr>
+          <tr>
+            <td>Fondo</td><td>15 – 19 km</td>
+            <td><span class="pace-val pace-amber">7:20–7:35</span></td>
+            <td>152–156</td>
+            <td>Enfócate en la cadencia. El gel del km 14 ya actúa.</td>
+          </tr>
+          <tr>
+            <td>Final</td><td>19 – 21 km</td>
+            <td><span class="pace-val pace-race">7:00–7:15</span></td>
+            <td>hasta 160</td>
+            <td>Si tienes piernas, acelera. Nunca pares. Es de cabeza.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-card">
+      <div class="tag-blue">Cronograma de hidratación</div>
+      <div class="hydro-row">
+        <div class="hydro-badge hb-blue">–15 min</div>
+        <div class="hydro-content"><h5>Pre-salida</h5><p>200–250 ml de agua o isotónica a pequeños sorbos.</p></div>
+      </div>
+      <div class="hydro-row">
+        <div class="hydro-badge hb-blue">Km 5</div>
+        <div class="hydro-content"><h5>Primer avituallamiento</h5><p>100–150 ml de agua. Isotónica si está disponible.</p></div>
+      </div>
+      <div class="hydro-row">
+        <div class="hydro-badge hb-green">Km 7</div>
+        <div class="hydro-content"><h5>Gel Strawberry Banana + agua</h5><p>Ingerir en 30–45 seg. 150 ml de agua inmediatamente después.</p></div>
+      </div>
+      <div class="hydro-row">
+        <div class="hydro-badge hb-blue">Km 10</div>
+        <div class="hydro-content"><h5>Hidratación + electrolitos</h5><p>150 ml. Isotónica si hay — previene calambres. En Margarita: obligatorio aunque no tengas sed.</p></div>
+      </div>
+      <div class="hydro-row">
+        <div class="hydro-badge hb-amber">Km 14</div>
+        <div class="hydro-content"><h5>Gel Lemon Sublime (cafeína) + agua</h5><p>Actúa en 15–20 min. Con 150 ml de agua. Si el estómago está revuelto, solo agua.</p></div>
+      </div>
+      <div class="hydro-row">
+        <div class="hydro-badge hb-blue">Km 17–18</div>
+        <div class="hydro-content"><h5>Última hidratación</h5><p>Agua sola. Esponjas en cabeza y nuca si hay — baja la temperatura corporal real.</p></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="tag-red">Alertas y reglas</div>
+      <div class="alert-card alert-red"><h5>FC sube de 158 BPM</h5><p>Baja el pace 10–15 seg/km inmediatamente. La FC es tu semáforo.</p></div>
+      <div class="alert-card alert-red"><h5>Calambres</h5><p>Reduce ritmo, estira brevemente, bebe isotónica. No aceleres creyendo que pasa solo.</p></div>
+      <div class="alert-card alert-amber"><h5>Calor extremo en Margarita</h5><p>Ajusta el pace a 7:40+ y prioriza llegar sobre el tiempo.</p></div>
+      <div class="alert-card alert-amber"><h5>No estrenes nada</h5><p>Mismo calzado, mismo equipo, mismos geles que usaste en entrenamiento.</p></div>
+      <div class="alert-card alert-green"><h5>Regla de oro: salida conservadora</h5><p>El 90% de los errores en media maratón ocurren en los primeros 5 km por salir demasiado rápido.</p></div>
+      <div class="alert-card alert-green"><h5>La cadencia es tu ancla</h5><p>Cuando te canses, vuelve a contar pasos. 171 spm te mantendrá eficiente aunque el pace caiga.</p></div>
+    </div>
+  </section>
+
+  <!-- GUIA -->
+  <section class="section" id="guia">
+    <div class="section-title">Guía de <span>entrenamientos</span></div>
+    <div class="info-card"><div class="tag-green">Zona 2 — Rodaje aeróbico base</div><p>El entrenamiento más importante a largo plazo. Correr donde puedes mantener una conversación: 07:13–07:40 min/km con FC 147–152 BPM. El 80% del entrenamiento debe estar aquí (regla 80/20). Fortalece el corazón, mejora la eficiencia del uso de grasa y construye la resistencia para los 21 km.</p></div>
+    <div class="info-card"><div class="tag-amber">Fartlek — Velocidad jugada</div><p>El 20% de alta intensidad. Alterna periodos fuertes (~06:15/km) con trote suave de recuperación. Mejora el VO2max, entrena al cuerpo a tolerar la acidez muscular y hace que el ritmo objetivo (07:21/km) se sienta más cómodo. Máximo una sesión por semana.</p></div>
+    <div class="info-card"><div class="tag-amber">Series de tempo</div><p>Alta intensidad estructurada. Bloques a ritmo sostenido (~06:20–06:30/km) con recuperaciones cortas. Entrena tu umbral lactato: el punto donde el ácido láctico se acumula más rápido de lo que el cuerpo puede eliminarlo. Subirlo significa correr más rápido por más tiempo sin "poncharte".</p></div>
+    <div class="info-card"><div class="tag-blue">Rodaje largo</div><p>La piedra angular para media maratón. A ritmo suave (Zona 2) incrementando distancia semana a semana. Adapta tendones, ligamentos y músculos al impacto acumulado. Es donde practicas la nutrición con geles. El rodaje de 17 km (sem 2) y 18 km (sem 4) son los más críticos.</p></div>
+    <div class="info-card"><div class="tag-green">Recuperación activa</div><p>Sesiones de muy baja intensidad o descanso completo. Son tan importantes como los entrenamientos duros: es durante la recuperación donde el cuerpo se adapta. Saltarte los descansos no te hace llegar más rápido — aumenta el riesgo de lesión.</p></div>
+    <div class="info-card"><div class="tag-blue">Taper — Reducción pre-carrera</div><p>Las últimas dos semanas reduces el volumen manteniendo algo de intensidad. El cuerpo repone glucógeno y llega fresco al día de carrera. Es normal sentirse "pesado" o ansioso — es señal de que estás descansando bien. No agregues km extra por ansiedad.</p></div>
+  </section>
+
+</main>
+
+<!-- FAB -->
+<button class="fab" onclick="openModal()" title="Agregar entrenamiento">＋</button>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <h3>➕ Registrar entrenamiento</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Fecha</label>
+        <input type="date" id="inp-fecha">
+      </div>
+      <div class="form-group">
+        <label>Tipo</label>
+        <select id="inp-tipo">
+          <option value="Zona 2">Zona 2</option>
+          <option value="Fartlek">Fartlek</option>
+          <option value="Tempo">Tempo</option>
+          <option value="Rodaje largo">Rodaje largo</option>
+          <option value="Recuperación">Recuperación</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Distancia (km)</label>
+        <input type="text" id="inp-dist" placeholder="ej. 10.5">
+      </div>
+      <div class="form-group">
+        <label>Ritmo promedio</label>
+        <input type="text" id="inp-ritmo" placeholder="ej. 07:15">
+      </div>
+      <div class="form-group">
+        <label>FC promedio (BPM)</label>
+        <input type="text" id="inp-fc" placeholder="ej. 148">
+      </div>
+      <div class="form-group">
+        <label>Cadencia (spm)</label>
+        <input type="text" id="inp-cad" placeholder="ej. 168">
+      </div>
+      <div class="form-group form-full">
+        <label>Observaciones</label>
+        <textarea id="inp-obs" placeholder="Desnivel, zonas, sensaciones..."></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveTraining()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────────
+
+const WEEKS = [
+  {
+    id: 'w1', num: '01', title: 'Construcción base', dates: '5 – 11 may',
+    completed: true,
+    days: [
+      { id:'w1-lun', day:'Lun', type:'rest', title:'Descanso activo', desc:'Caminata, movilidad o yoga. Sin impacto.', done: true },
+      { id:'w1-mar', day:'Mar', type:'zone2', title:'Zona 2 — 8 km', desc:'07:20–07:40 min/km · FC <152 BPM · cadencia 165–170 spm. Playa Los Canales.', done: true },
+      { id:'w1-mie', day:'Mié', type:'intense', title:'Fartlek — 7 km ✓', desc:'Ejecutado jue 7 may: 6.02 km · 06:38/km · FC 158 BPM · cadencia 160 spm.', done: true },
+      { id:'w1-jue', day:'Jue', type:'rest', title:'Recuperación — 5 km ✓', desc:'Ejecutado vie 8 may: 5.00 km · 07:18/km · FC 142 BPM · cadencia 165 spm.', done: true },
+      { id:'w1-vie', day:'Vie', type:'rest', title:'Descanso', desc:'Piernas en alto. Hidratación.', done: true },
+      { id:'w1-sab', day:'Sáb', type:'zone2', title:'Trote suave — 5 km', desc:'Activación ligera. Zona 2, sin exigencia.', done: true },
+      { id:'w1-dom', day:'Dom', type:'zone2', title:'Rodaje largo — 14 km ✓', desc:'Ejecutado 10 may: 14.01 km · 06:49/km · FC 154 BPM · cadencia 171 spm · 201 m desnivel.', done: true },
+    ]
+  },
+  {
+    id: 'w2', num: '02', title: 'Pico de volumen', dates: '12 – 18 may',
+    days: [
+      { id:'w2-lun', day:'Lun', type:'rest', title:'Descanso activo', desc:'Recuperación post-rodaje largo. Movilidad de caderas y tobillos.', done: true },
+      { id:'w2-mar', day:'Mar', type:'zone2', title:'Zona 2 — 10 km ✓', desc:'Ejecutado mar 13 may: 10.00 km · 07:07/km · FC 145 BPM · cadencia 165 spm · 97 m desnivel.', done: true },
+      { id:'w2-mie', day:'Mié', type:'intense', title:'Series de tempo — 8 km ✓', desc:'Ejecutado mie 14 may: 8.01 km · 06:14/km · FC 154 BPM · 6 bloques 05:56–06:06/km.', done: true },
+      { id:'w2-vie', day:'Vie', type:'rest', title:'Descanso', desc:'Sin correr. Hidratación y sueño. Recuperación post-tempo.', done: false },
+      { id:'w2-sab', day:'Sáb', type:'zone2', title:'Trote suave — 5 km', desc:'Activación ligera previa al rodaje largo del domingo.', done: false },
+      { id:'w2-dom', day:'Dom', type:'zone2', title:'Rodaje largo — 17 km', desc:'El más importante del ciclo. 07:20–07:30/km · FC <152. Gel Strawberry Banana km 6–7, Lemon Sublime km 12–13.', done: false },
+    ]
+  },
+  {
+    id: 'w3', num: '03', title: 'Mantenimiento + velocidad', dates: '19 – 25 may',
+    days: [
+      { id:'w3-lun', day:'Lun', type:'rest', title:'Descanso activo', desc:'Recuperación post-rodaje de 17 km. Movilidad suave.', done: false },
+      { id:'w3-mar', day:'Mar', type:'zone2', title:'Zona 2 — 8 km', desc:'Ritmo cómodo. Revisión de sensaciones post-pico de volumen.', done: false },
+      { id:'w3-mie', day:'Mié', type:'intense', title:'Fartlek — 7 km', desc:'1 km calentamiento + 8 series de 1 min fuerte / 1 min suave + 1 km enfriamiento.', done: false },
+      { id:'w3-jue', day:'Jue', type:'rest', title:'Recuperación — 5 km', desc:'Suave. Puerto Morro o playa.', done: false },
+      { id:'w3-vie', day:'Vie', type:'rest', title:'Descanso', desc:'Piernas en reposo.', done: false },
+      { id:'w3-sab', day:'Sáb', type:'zone2', title:'Trote suave — 5 km', desc:'Activación ligera previa al rodaje del domingo.', done: false },
+      { id:'w3-dom', day:'Dom', type:'zone2', title:'Rodaje largo — 16 km', desc:'Enfoque en ritmo constante 07:20/km · FC <152 BPM. Practica nutrición con geles.', done: false },
+    ]
+  },
+  {
+    id: 'w4', num: '04', title: 'Segunda carga', dates: '26 may – 1 jun',
+    days: [
+      { id:'w4-lun', day:'Lun', type:'rest', title:'Descanso activo', desc:'Movilidad suave. Hidratación.', done: false },
+      { id:'w4-mar', day:'Mar', type:'zone2', title:'Zona 2 — 10 km', desc:'07:15–07:30/km · FC <152 BPM. Consolida la base aeróbica.', done: false },
+      { id:'w4-mie', day:'Mié', type:'intense', title:'Series de tempo — 8 km', desc:'1 km calentamiento + 6 bloques de 1 km a 06:20–06:30/km (con 90 seg recuperación) + 1 km enfriamiento.', done: false },
+      { id:'w4-jue', day:'Jue', type:'rest', title:'Recuperación — 5 km', desc:'Muy suave. Si hay señales de fatiga, cancela y descansa.', done: false },
+      { id:'w4-vie', day:'Vie', type:'rest', title:'Descanso', desc:'Sin correr. Sueño y nutrición.', done: false },
+      { id:'w4-sab', day:'Sáb', type:'zone2', title:'Trote suave — 5 km', desc:'Activación previa al último rodaje largo.', done: false },
+      { id:'w4-dom', day:'Dom', type:'zone2', title:'Rodaje largo — 18 km', desc:'El más largo antes de la carrera. 07:20–07:30/km · FC <152. Gel km 6 y km 13. Confía en el proceso.', done: false },
+    ]
+  },
+  {
+    id: 'w5', num: '05', title: 'Reducción (taper)', dates: '2 – 8 jun',
+    days: [
+      { id:'w5-lun', day:'Lun', type:'rest', title:'Descanso activo', desc:'Recuperación post-18 km. Movilidad suave, sin impacto.', done: false },
+      { id:'w5-mar', day:'Mar', type:'zone2', title:'Zona 2 — 8 km', desc:'Piernas ágiles. Ritmo suave, sin forzar.', done: false },
+      { id:'w5-mie', day:'Mié', type:'intense', title:'Fartlek corto — 6 km', desc:'5 series de 1 min fuerte / 1 min suave. Mantener chispa, no acumular fatiga.', done: false },
+      { id:'w5-jue', day:'Jue', type:'rest', title:'Recuperación — 4 km', desc:'Muy suave. Zona 1 puro.', done: false },
+      { id:'w5-vie', day:'Vie', type:'rest', title:'Descanso', desc:'Hidratación. Sueño prioritario.', done: false },
+      { id:'w5-sab', day:'Sáb', type:'zone2', title:'Trote suave — 5 km', desc:'Activación ligera previa al rodaje medio.', done: false },
+      { id:'w5-dom', day:'Dom', type:'zone2', title:'Rodaje medio — 12 km', desc:'07:20/km · FC <150. Confirma geles y equipo. Último rodaje de volumen.', done: false },
+    ]
+  },
+  {
+    id: 'w6', num: '06', title: 'Taper final', dates: '9 – 15 jun',
+    days: [
+      { id:'w6-lun', day:'Lun', type:'rest', title:'Descanso activo', desc:'Movilidad articular suave. Sin impacto.', done: false },
+      { id:'w6-mar', day:'Mar', type:'zone2', title:'Trote suave — 6 km', desc:'Mantener activación neuromuscular sin generar fatiga.', done: false },
+      { id:'w6-mie', day:'Mié', type:'rest', title:'Descanso', desc:'Piernas en reposo.', done: false },
+      { id:'w6-jue', day:'Jue', type:'intense', title:'Activación — 4 km', desc:'3 km suave + 4×100 m a ritmo de carrera. Piernas listas y reactivas.', done: false },
+      { id:'w6-vie', day:'Vie', type:'rest', title:'Descanso total', desc:'Hidratación, carbohidratos, sueño. Prepara equipo, geles y ropa de carrera.', done: false },
+      { id:'w6-sab', day:'Sáb', type:'zone2', title:'Trote suave — 3 km', desc:'Solo 15 min muy suaves. Duerme temprano.', done: false },
+      { id:'w6-dom', day:'Dom', type:'race', title:'CARRERA — 21 km · 21 JUNIO', desc:'Pace 7:21/km · FC ~152 BPM · Gel km 7 (Strawberry Banana) + gel km 14 (Lemon Sublime) · Cadencia 165–170 spm.', done: false },
+    ]
+  }
+];
+
+// ─── STATE ─────────────────────────────────────────────────────────────────
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('david_training_state');
+    return s ? JSON.parse(s) : {};
+  } catch(e) { return {}; }
+}
+function saveState(state) {
+  try { localStorage.setItem('david_training_state', JSON.stringify(state)); } catch(e) {}
+}
+
+let state = loadState();
+
+// Apply saved done states
+WEEKS.forEach(w => {
+  w.days.forEach(d => {
+    if (state[d.id] !== undefined) d.done = state[d.id];
+  });
+});
+
+// ─── COUNTDOWN ─────────────────────────────────────────────────────────────
+
+function updateCountdown() {
+  const race = new Date('2026-06-21T07:00:00');
+  const now = new Date();
+  const diff = race - now;
+  if (diff <= 0) { document.getElementById('countdown-wrap').innerHTML = '<div style="font-family:Syne,sans-serif;font-size:1.2rem;font-weight:700;color:var(--green-dark);">🏁 ¡Día de carrera!</div>'; return; }
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const weeks = Math.floor(days / 7);
+  document.getElementById('countdown-wrap').innerHTML = `
+    <div class="countdown-item"><div class="countdown-num">${weeks}</div><div class="countdown-lbl">Semanas</div></div>
+    <div class="countdown-item"><div class="countdown-num">${days}</div><div class="countdown-lbl">Días</div></div>
+    <div class="countdown-item"><div class="countdown-num">${hours}</div><div class="countdown-lbl">Horas</div></div>
+    <div class="countdown-item"><div class="countdown-num">${mins}</div><div class="countdown-lbl">Minutos</div></div>
+  `;
+}
+
+// ─── RENDER WEEKS ──────────────────────────────────────────────────────────
+
+function badgeClass(type) {
+  if (type === 'zone2') return 'badge-zone2';
+  if (type === 'intense') return 'badge-intense';
+  if (type === 'race') return 'badge-race';
+  return 'badge-rest';
+}
+
+function renderWeeks() {
+  const container = document.getElementById('weeks-container');
+  container.innerHTML = '';
+
+  WEEKS.forEach(week => {
+    const totalDays = week.days.length;
+    const doneDays = week.days.filter(d => d.done).length;
+    const pct = Math.round((doneDays / totalDays) * 100);
+    const allDone = doneDays === totalDays;
+
+    const card = document.createElement('div');
+    card.className = `week-card${allDone ? ' done-week' : ''}`;
+    card.id = `card-${week.id}`;
+
+    const dots = week.days.map(d =>
+      `<div class="week-dot${d.done ? (d.type === 'race' ? ' race' : ' done') : ''}"></div>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="week-header" onclick="toggleWeek('${week.id}')">
+        <div class="week-header-left">
+          <div class="week-num">S${week.num}</div>
+          <div>
+            <div class="week-title">${week.title}${allDone ? ' ✓' : ''}</div>
+            <div class="week-dates">${week.dates}</div>
+          </div>
+        </div>
+        <div class="week-progress">
+          <div class="week-dots">${dots}</div>
+          <div class="week-pct">${pct}%</div>
+          <div class="week-toggle">▾</div>
+        </div>
+      </div>
+      <div class="week-body" id="body-${week.id}">
+        ${week.days.map(d => renderDay(d)).join('')}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  updateProgress();
+}
+
+function renderDay(day) {
+  const isAutoDone = day.done && day.id.startsWith('w1') || (day.id === 'w2-lun' || day.id === 'w2-mar' || day.id === 'w2-mie');
+  return `
+    <div class="day-row${day.done ? ' completed' : ''}" id="row-${day.id}">
+      <div class="day-badge ${badgeClass(day.type)}">${day.day}</div>
+      <div class="day-content">
+        <div class="day-title${day.type === 'race' ? ' race-title' : ''}">${day.title}</div>
+        <div class="day-desc">${day.desc}</div>
+      </div>
+      <div class="day-actions">
+        <button class="check-btn${day.done ? ' checked' : ''}" onclick="toggleDay('${day.id}')" title="${day.done ? 'Marcar pendiente' : 'Marcar completado'}">✓</button>
+      </div>
+    </div>
+  `;
+}
+
+function toggleWeek(weekId) {
+  const card = document.getElementById(`card-${weekId}`);
+  card.classList.toggle('open');
+}
+
+function toggleDay(dayId) {
+  // Find the day
+  let found = null;
+  WEEKS.forEach(w => w.days.forEach(d => { if (d.id === dayId) found = d; }));
+  if (!found) return;
+
+  found.done = !found.done;
+  state[dayId] = found.done;
+  saveState(state);
+
+  renderWeeks();
+  showToast(found.done ? '✓ Entrenamiento completado' : 'Marcado como pendiente');
+
+  // Re-open the week that was open
+  const weekId = dayId.split('-')[0];
+  setTimeout(() => {
+    const card = document.getElementById(`card-${weekId}`);
+    if (card) card.classList.add('open');
+  }, 10);
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  WEEKS.forEach(w => w.days.forEach(d => { total++; if (d.done) done++; }));
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+// ─── NAVIGATION ────────────────────────────────────────────────────────────
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── MODAL ─────────────────────────────────────────────────────────────────
+
+function openModal() {
+  document.getElementById('modal-overlay').classList.add('open');
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('inp-fecha').value = today;
+}
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+function closeModalOutside(e) { if (e.target === document.getElementById('modal-overlay')) closeModal(); }
+
+function saveTraining() {
+  const fecha = document.getElementById('inp-fecha').value;
+  const tipo = document.getElementById('inp-tipo').value;
+  const dist = document.getElementById('inp-dist').value;
+  const ritmo = document.getElementById('inp-ritmo').value;
+  const fc = document.getElementById('inp-fc').value;
+  const cad = document.getElementById('inp-cad').value;
+  const obs = document.getElementById('inp-obs').value;
+
+  if (!fecha || !dist) { showToast('⚠️ Fecha y distancia son requeridas'); return; }
+
+  const d = new Date(fecha + 'T12:00:00');
+  const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const label = `${d.getDate()} ${months[d.getMonth()]}`;
+
+  const typeMap = {
+    'Zona 2': 'type-zona2', 'Fartlek': 'type-fartlek',
+    'Tempo': 'type-tempo', 'Rodaje largo': 'type-rodaje',
+    'Recuperación': 'type-rec', 'Otro': 'type-rec'
+  };
+
+  const tbody = document.getElementById('historial-body');
+  const row = document.createElement('tr');
+  row.className = 'new-entry';
+  row.innerHTML = `
+    <td>${label}</td>
+    <td>${dist} km</td>
+    <td class="td-pace">${ritmo ? ritmo + '/km' : '—'}</td>
+    <td>${fc ? fc + ' BPM' : '—'}</td>
+    <td>${cad ? cad + ' spm' : '—'}</td>
+    <td><span class="td-type ${typeMap[tipo] || 'type-rec'}">${tipo}</span></td>
+    <td class="td-note">${obs || '—'}</td>
+  `;
+  tbody.appendChild(row);
+
+  // Save to localStorage
+  const trainings = JSON.parse(localStorage.getItem('david_extra_trainings') || '[]');
+  trainings.push({ fecha, tipo, dist, ritmo, fc, cad, obs });
+  localStorage.setItem('david_extra_trainings', JSON.stringify(trainings));
+
+  closeModal();
+  showToast('✓ Entrenamiento guardado');
+
+  // Switch to historial
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('historial').classList.add('active');
+  document.querySelectorAll('.nav-btn')[1].classList.add('active');
+}
+
+// Load saved extra trainings
+function loadExtraTrainings() {
+  try {
+    const trainings = JSON.parse(localStorage.getItem('david_extra_trainings') || '[]');
+    const tbody = document.getElementById('historial-body');
+    const typeMap = {
+      'Zona 2': 'type-zona2', 'Fartlek': 'type-fartlek',
+      'Tempo': 'type-tempo', 'Rodaje largo': 'type-rodaje',
+      'Recuperación': 'type-rec', 'Otro': 'type-rec'
+    };
+    const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    trainings.forEach(t => {
+      const d = new Date(t.fecha + 'T12:00:00');
+      const label = `${d.getDate()} ${months[d.getMonth()]}`;
+      const row = document.createElement('tr');
+      row.className = 'new-entry';
+      row.innerHTML = `
+        <td>${label}</td><td>${t.dist} km</td>
+        <td class="td-pace">${t.ritmo ? t.ritmo + '/km' : '—'}</td>
+        <td>${t.fc ? t.fc + ' BPM' : '—'}</td>
+        <td>${t.cad ? t.cad + ' spm' : '—'}</td>
+        <td><span class="td-type ${typeMap[t.tipo] || 'type-rec'}">${t.tipo}</span></td>
+        <td class="td-note">${t.obs || '—'}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  } catch(e) {}
+}
+
+// ─── TOAST ─────────────────────────────────────────────────────────────────
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─── INIT ──────────────────────────────────────────────────────────────────
+
+updateCountdown();
+setInterval(updateCountdown, 60000);
+renderWeeks();
+loadExtraTrainings();
+
+// Open current week by default
+document.addEventListener('DOMContentLoaded', () => {});
+const card2 = document.getElementById('card-w2');
+if (card2) card2.classList.add('open');
+
+</script>
+</body>
+</html>
